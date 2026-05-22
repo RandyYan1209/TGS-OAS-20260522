@@ -1,0 +1,137 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "國土測繪圖資雲地籍API服務",
+    "version": "v1",
+    "description": "提供國土測繪圖資雲地籍API服務。"
+  },
+  "servers": [
+    {
+      "url": "https://api.nlsc.gov.tw",
+      "description": "正式環境"
+    },
+    {
+      "url": "https://test-api.nlsc.gov.tw",
+      "description": "測試環境"
+    }
+  ],
+  "tags": [
+    {
+      "name": "地段號",
+      "description": "地段號描述"
+    },
+    {
+      "name": "其他",
+      "description": "其他描述" 
+    }
+  ],
+  "paths": {
+    "/dmaps/CadasMapPosition/{City}/{Section}/{LandNo}": {
+      "get": {
+        "operationId": "t2dms_CadasAPI_cadasmapposition",
+        "summary": "取得指定縣市指定地號查詢位置",
+        "description": "取得指定縣市指定地號查詢位置",
+        "tags": [
+          "地段號"
+        ],
+      "parameters": [
+           {
+             "name": "City",
+             "in": "path",
+             "description": "欲查詢縣市(A=臺北市、B=新北市、C=臺中市、D=基隆市、E=…)",
+             "required": true,
+             "schema": {
+               "enum": [
+                 "A",
+                 "B",
+                 "C",
+                 "D",
+                 "E",
+                 "F"
+              ],
+               "type": "string"
+             }
+           },
+           {
+             "name": "Section",
+             "in": "path",
+             "description": "地段代碼",
+             "required": true,
+             "schema": {
+               "type": "string",
+               "example": "0012"
+             }
+           },
+           {
+             "name": "LandNo",
+             "in": "path",
+             "description": "地號",
+             "required": true,
+             "schema": {
+               "type": "string",
+               "example": "00010000"
+             }
+           },
+           {
+             "name": "CRS",
+             "in": "query",
+             "description": "坐標類別代碼",
+             "required": false,
+             "schema": {
+               "type": "string",
+               "example": "4326"
+             }
+           }
+      ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/cadsPositionItem"                }
+              }
+            }
+          },
+          "400": {
+            "description": "參數錯誤"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "cadsPositionItem": {
+        "type": "object",
+        "properties": {
+          "repX": {
+            "type": "number",
+            "example": 120.683552  
+          },
+          "repY": {
+            "type": "number",
+            "example": 24.142313  
+          },
+          "ldx": {
+            "type": "number",
+            "example": 120.683471  
+          },
+          "ldy": {
+            "type": "number",
+            "example": 24.142235  
+          },
+          "rtx": {
+            "type": "number",
+            "example": 120.683633  
+          },
+          "rty": {
+            "type": "number",
+            "example": 24.142389  
+          }
+        }
+      }
+    }
+  }
+
+}
